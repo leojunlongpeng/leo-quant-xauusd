@@ -6,3 +6,10 @@ logs/
 .venv/
 __pycache__/
 .pytest_cache/
+.DS_Store
+data/
+*.parquet
+reports/*.html
+reports/*.csv
+reports/*.json
+execution/MRDGS_DemoProbeShort.mq5
