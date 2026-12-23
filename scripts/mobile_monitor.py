@@ -113,7 +113,10 @@ def collect_snapshot() -> dict[str, Any]:
         "session": hb.get("SESSION", "—"),
         "risk": hb.get("RISK", "—"),
         "algo": hb.get("ALGO", acct.get("ALGO_EA", "—")),
-        "trades_today": hb.get("TRADES", "0/8"),
+        "trades_today": hb.get("TRADES", "0/120"),
+        "ea": hb.get("EA", acct.get("EA", "MRDGS")),
+        "mode": hb.get("MODE", acct.get("MODE", "")),
+        "tps": hb.get("TPS", ""),
         "gmt": hb.get("GMT", acct.get("GMT", "—")),
         "mt5_alive": bool(wd.get("mt5_alive", True)),
         "deals": deals[:40],
@@ -151,8 +154,11 @@ def render_html(data: dict[str, Any], token: str) -> str:
         tm_short = tm[5:] if len(tm) >= 16 else tm
         cmt = d.get("CMT", "")
         is_test = "SMOKE" in cmt.upper() or d.get("MAGIC") == "20261299"
+        is_hft = d.get("MAGIC") == "20261224" or cmt.upper().startswith("HFT_")
         tag = '<span class="tag test">测试</span>' if is_test else (
-            '<span class="tag strat">策略</span>' if d.get("MAGIC") == "20261223" else ""
+            '<span class="tag hft">高频</span>' if is_hft else (
+                '<span class="tag strat">策略</span>' if d.get("MAGIC") == "20261223" else ""
+            )
         )
         dir_cls = "buy" if dtype == "BUY" else "sell"
         entry_label = "开仓" if entry == "IN" else "平仓"
@@ -228,6 +234,7 @@ def render_html(data: dict[str, Any], token: str) -> str:
     .tag {{ font-size:10px; padding:1px 6px; border-radius:5px; }}
     .tag.test {{ background:#334155; color:#cbd5e1; }}
     .tag.strat {{ background:rgba(56,189,248,0.2); color:#7dd3fc; }}
+    .tag.hft {{ background:rgba(245,158,11,0.22); color:#fcd34d; }}
     .meta {{ font-size:12px; color:#64748b; font-variant-numeric:tabular-nums; }}
     .pnl {{ font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }}
     .pnl.pos {{ color:#34d399; }}
@@ -260,7 +267,7 @@ def render_html(data: dict[str, Any], token: str) -> str:
     {deals_html}
   </div>
 
-  <div class="foot">只读监控 · 策略 {esc(data['algo'])} · {esc(data['session'])}</div>
+  <div class="foot">只读监控 · {esc(data['ea'])} {esc(data['mode'])} · 策略 {esc(data['algo'])} · {esc(data['session'])}{(" · " + esc(data["tps"]) + " t/s") if data.get("tps") else ""}</div>
 </body>
 </html>
 """

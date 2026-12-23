@@ -22,3 +22,7 @@ description: MR-DGS v2.0 自我進化閉環工作流（虧損法醫歸因 → Pu
    ```bash
    "xauusd leo/.venv/bin/python" "xauusd leo/scripts/mt5_watchdog.py" --once
    ```
+5. 執行防偷懶督工巡檢（核對 `signal_funnel.csv` 高頻評估漏斗與 Tick 速率）：
+   ```bash
+   "xauusd leo/.venv/bin/python" "xauusd leo/scripts/trade_supervisor.py" --once
+   ```

@@ -64,6 +64,9 @@ JOURNAL_COLUMNS = [
     "exit_reason",
     "pnl_usd",
     "r_multiple",
+    "exec_latency_ms",
+    "tick_velocity_ratio",
+    "hold_seconds",
 ]
 
 CAUSE_LABELS_ZH = {
@@ -108,7 +111,7 @@ def classify_loss_cause(row: pd.Series) -> tuple[str, str]:
         return "COUNTER_TREND_FIGHT", f"逆 H4 主勢做單 (Dir={direction:+d}, Bias={bias:+d})"
     if mfe_r < 0.25:
         return "FALSE_BREAKOUT_REVERSAL", f"開倉幾乎無浮盈即反轉 (MFE={mfe_r:.2f}R)"
-    if "TIME" in exit_reason or vol_ratio < 0.55:
+    if "TIME" in exit_reason or "SCRATCH" in exit_reason or vol_ratio < 0.55:
         return "REGIME_OR_TIME_DECAY", f"低動能/時間止損衰減 (VolRatio={vol_ratio:.2f}, Exit={exit_reason})"
     return "REGIME_OR_TIME_DECAY", f"常規波動停損 (MFE={mfe_r:.2f}R, MAE={mae_r:.2f}R)"
 
@@ -234,6 +237,9 @@ def _enrich_backtest_trades(
                 "exit_reason": str(r["exit_reason"]),
                 "pnl_usd": round(net_pnl, 2),
                 "r_multiple": round(r_mult, 3),
+                "exec_latency_ms": 0.0,
+                "tick_velocity_ratio": 0.0,
+                "hold_seconds": round(float(r["holding_minutes"]) * 60.0, 1),
                 "source": "REAL_BACKTEST_COLDSTART",
                 "sample_weight": 1.0,
             }
@@ -261,9 +267,14 @@ def load_trade_journal_live(journal_path: Path) -> pd.DataFrame:
         "spread_entry_bps", "spread_exit_bps", "slippage_usd",
         "vwap_dist_atr", "ofi_zscore", "atr_1m", "vol_ratio",
         "hold_minutes", "mfe_r", "mae_r", "pnl_usd", "r_multiple",
+        "exec_latency_ms", "tick_velocity_ratio", "hold_seconds",
     ]:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
+        elif col == "hold_seconds":
+            df[col] = pd.to_numeric(df.get("hold_minutes", 0.0), errors="coerce").fillna(0.0) * 60.0
+        else:
+            df[col] = 0.0
     return df
 
 

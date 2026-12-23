@@ -61,7 +61,7 @@ def _prepare_ml_frame(df: pd.DataFrame) -> pd.DataFrame:
     out["open_ts"] = pd.to_datetime(out["open_time_utc"], utc=True, errors="coerce")
     out = out.sort_values("open_ts").reset_index(drop=True)
 
-    out["is_engine_a"] = (out["engine"].astype(str) == "EngineA").astype(float)
+    out["is_engine_a"] = out["engine"].astype(str).isin(["EngineA", "H1_TickVelocity", "H2_MicroSqueeze"]).astype(float)
     out["direction"] = pd.to_numeric(out["direction"], errors="coerce").fillna(0.0)
     out["spread_entry_bps"] = pd.to_numeric(out["spread_entry_bps"], errors="coerce").fillna(0.45)
     out["h4_trend_bias"] = pd.to_numeric(out["h4_trend_bias"], errors="coerce").fillna(0.0)
@@ -73,7 +73,7 @@ def _prepare_ml_frame(df: pd.DataFrame) -> pd.DataFrame:
     out["vol_ratio"] = pd.to_numeric(out["vol_ratio"], errors="coerce").fillna(1.0)
     sess = out["session_name"].astype(str)
     out["is_london_orb"] = sess.str.contains("LONDON", case=False).astype(float)
-    out["is_ny_orb"] = sess.str.contains("NY", case=False).astype(float)
+    out["is_ny_orb"] = sess.str.contains("NY|YORK", case=False, regex=True).astype(float)
     out["y"] = (pd.to_numeric(out["pnl_usd"], errors="coerce").fillna(0.0) > 0.0).astype(int)
     out["sample_weight"] = pd.to_numeric(out.get("sample_weight", 1.0), errors="coerce").fillna(1.0)
     return out
