@@ -1,6 +1,6 @@
 # MR-DGS v2.0 機器學習元標籤濾網報告（Purged Walk-Forward Meta-Labeling）
 
-- **訓練時間**：`2026-12-23T08:32:23.043993+00:00`
+- **訓練時間**：`2026-12-23T11:54:34.020919+00:00`
 - **樣本來源**：總計 `110` 筆（Live Demo 真實成交 **`0`** 筆，3x 權重融合冷啟動真實回測）
 - **驗證架構**：`Purged Walk-Forward Time-Series Split`（3 折 + `120 分鐘` Embargo 隔離帶，嚴禁隨機抽樣）
 - **樣本外 AUC 對照**：強正則 `LogisticRegression` = **`0.511`** ｜ `HistGradientBoosting` 基準 = **`0.425`**
