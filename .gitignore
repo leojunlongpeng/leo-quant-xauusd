@@ -1,0 +1,8 @@
+.env
+.env.*
+*.ini
+config/mrdgs_demo_autostart.ini
+logs/
+.venv/
+__pycache__/
+.pytest_cache/

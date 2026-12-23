@@ -1,0 +1,117 @@
+strategy:
+  name: "MR-DGS v1.0"
+  full_name: "Macro-Regime Gated Dual-Engine Gold Scalper"
+  version: "1.0.0"
+
+instrument:
+  symbol: "XAUUSD"
+  contract_size: 100.0
+  min_lot: 0.01
+  lot_step: 0.01
+  max_lot: 20.0
+  price_digits: 2
+
+macro_gate:
+  h4_ema_period: 50
+  vwap_5d_bars: 6900
+  vwap_5d_min_bars: 1380
+  atr_1m_period: 14
+  atr_15m_period: 14
+  atr_15m_sma_period: 200
+  vol_ratio_min: 0.35
+  vol_ratio_max: 2.80
+  cross_asset_z_period: 20
+  cross_asset_block_z: 1.5
+  spread_max_bps: 1.20
+  spread_median_window_bars: 60
+  spread_median_mult: 1.60
+  holiday_windows:
+    - start_mmdd: "12-23"
+      end_mmdd: "12-31"
+    - start_mmdd: "01-01"
+      end_mmdd: "01-02"
+  low_liq_vol_ratio: 0.40
+  low_liq_lookback_days: 20
+  risk_mult_aligned: 1.0
+  risk_mult_counter: 0.5
+  risk_mult_low_liq: 0.5
+
+ofi:
+  cofi_window_bars: 3
+  zscore_window_bars: 60
+  epsilon: 1.0e-9
+
+sessions:
+  london_tz: "Europe/London"
+  london_orb_collect_start: "08:00"
+  london_orb_collect_end: "08:15"
+  london_orb_trade_start: "08:15"
+  london_orb_trade_end: "10:15"
+  ny_tz: "America/New_York"
+  ny_orb_collect_start: "08:20"
+  ny_orb_collect_end: "08:35"
+  ny_orb_trade_start: "08:35"
+  ny_orb_trade_end: "11:00"
+  mr_windows_utc:
+    - ["10:45", "12:45"]
+    - ["15:30", "19:30"]
+  rollover_no_new_entry_utc: "21:30"
+  rollover_force_flat_utc: "21:45"
+  rollover_end_utc: "22:30"
+
+engine_a:
+  enabled: true
+  or_width_min_atr15m: 0.35
+  or_width_max_atr15m: 1.80
+  breakout_buffer_atr1m: 0.15
+  ofi_z_threshold: 1.50
+  sl_atr1m_mult: 1.60
+  sl_min_bps: 8.0
+  sl_max_bps: 35.0
+  partial_tp_r: 1.50
+  partial_close_frac: 0.50
+  breakeven_offset_bps: 2.0
+  chandelier_atr1m_mult: 2.00
+  time_stop_minutes: 45
+  time_stop_min_r: 0.30
+  max_entries_per_session: 1
+
+engine_b:
+  enabled: true
+  vwap_sweep_sigma: 2.20
+  vwap_reclaim_sigma: 2.00
+  high_low_lookback_bars: 120
+  reclaim_max_bars: 3
+  ofi_z_threshold: 0.80
+  require_ofi_divergence: true
+  sl_buffer_atr1m: 0.50
+  sl_min_bps: 6.0
+  sl_max_bps: 40.0
+  min_net_rr: 1.50
+  time_stop_minutes: 20
+  time_stop_min_progress: 0.50
+  vwap_min_intraday_bars: 30
+  cooldown_after_sweep_bars: 5
+
+risk:
+  initial_equity: 100000.0
+  base_risk_pct: 0.0035
+  daily_max_drawdown_pct: 0.015
+  max_consecutive_losses: 3
+  loss_cooldown_minutes: 90
+  max_trades_per_day: 8
+  max_open_positions: 1
+  news_before_minutes: 15
+  news_after_minutes: 5
+
+backtest:
+  default_spread_usd: 0.25
+  commission_per_lot_roundtrip: 7.0
+  slippage_min_usd: 0.10
+  slippage_max_usd: 0.25
+  entry_delay_bars: 0
+  extra_adverse_slippage_usd: 0.0
+  random_seed: 42
+  walk_forward_is_ratio: 0.70
+  walk_forward_train_days: 90
+  walk_forward_test_days: 30

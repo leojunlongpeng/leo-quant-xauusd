@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "description": "Tier-1 US Macroeconomic News Blackout Calendar for XAUUSD MR-DGS v1.0 (UTC timestamps). Covers NFP, CPI, Core PCE, FOMC, GDP, PPI, Retail Sales.",
+  "default_before_minutes": 15,
+  "default_after_minutes": 5,
+  "events": [
+    {"event": "US Non-Farm Payrolls (NFP)", "category": "NFP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-07-02T12:30:00Z"},
+    {"event": "US CPI (YoY/MoM)", "category": "CPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-07-14T12:30:00Z"},
+    {"event": "US PPI", "category": "PPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-07-15T12:30:00Z"},
+    {"event": "US Retail Sales", "category": "Retail Sales", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-07-16T12:30:00Z"},
+    {"event": "FOMC Rate Decision", "category": "FOMC", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-07-29T18:00:00Z"},
+    {"event": "US GDP Advance", "category": "GDP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-07-30T12:30:00Z"},
+    {"event": "US Core PCE Price Index", "category": "Core PCE", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-07-31T12:30:00Z"},
+
+    {"event": "US Non-Farm Payrolls (NFP)", "category": "NFP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-08-07T12:30:00Z"},
+    {"event": "US CPI (YoY/MoM)", "category": "CPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-08-12T12:30:00Z"},
+    {"event": "US PPI", "category": "PPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-08-13T12:30:00Z"},
+    {"event": "US Retail Sales", "category": "Retail Sales", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-08-14T12:30:00Z"},
+    {"event": "US GDP Second Estimate", "category": "GDP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-08-27T12:30:00Z"},
+    {"event": "US Core PCE Price Index", "category": "Core PCE", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-08-28T12:30:00Z"},
+
+    {"event": "US Non-Farm Payrolls (NFP)", "category": "NFP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-09-04T12:30:00Z"},
+    {"event": "US CPI (YoY/MoM)", "category": "CPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-09-10T12:30:00Z"},
+    {"event": "US PPI", "category": "PPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-09-11T12:30:00Z"},
+    {"event": "US Retail Sales", "category": "Retail Sales", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-09-15T12:30:00Z"},
+    {"event": "FOMC Rate Decision & SEP", "category": "FOMC", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-09-16T18:00:00Z"},
+    {"event": "US GDP Final", "category": "GDP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-09-24T12:30:00Z"},
+    {"event": "US Core PCE Price Index", "category": "Core PCE", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-09-25T12:30:00Z"},
+
+    {"event": "US Non-Farm Payrolls (NFP)", "category": "NFP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-10-02T12:30:00Z"},
+    {"event": "US CPI (YoY/MoM)", "category": "CPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-10-14T12:30:00Z"},
+    {"event": "US PPI", "category": "PPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-10-15T12:30:00Z"},
+    {"event": "US Retail Sales", "category": "Retail Sales", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-10-16T12:30:00Z"},
+    {"event": "FOMC Rate Decision", "category": "FOMC", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-10-28T18:00:00Z"},
+    {"event": "US GDP Advance", "category": "GDP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-10-29T12:30:00Z"},
+    {"event": "US Core PCE Price Index", "category": "Core PCE", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-10-30T12:30:00Z"},
+
+    {"event": "US Non-Farm Payrolls (NFP)", "category": "NFP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-11-06T13:30:00Z"},
+    {"event": "US CPI (YoY/MoM)", "category": "CPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-11-12T13:30:00Z"},
+    {"event": "US PPI", "category": "PPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-11-13T13:30:00Z"},
+    {"event": "US Retail Sales", "category": "Retail Sales", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-11-17T13:30:00Z"},
+    {"event": "US GDP Second Estimate", "category": "GDP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-11-25T13:30:00Z"},
+    {"event": "US Core PCE Price Index", "category": "Core PCE", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-11-25T15:00:00Z"},
+
+    {"event": "US Non-Farm Payrolls (NFP)", "category": "NFP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-12-04T13:30:00Z"},
+    {"event": "FOMC Rate Decision (+25bps Hike)", "category": "FOMC", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-12-09T19:00:00Z"},
+    {"event": "US CPI (YoY/MoM)", "category": "CPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-12-10T13:30:00Z"},
+    {"event": "US PPI", "category": "PPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-12-11T13:30:00Z"},
+    {"event": "US Retail Sales", "category": "Retail Sales", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-12-16T13:30:00Z"},
+    {"event": "US GDP Final", "category": "GDP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-12-22T13:30:00Z"},
+    {"event": "US Core PCE Price Index (Nov)", "category": "Core PCE", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2026-12-23T13:30:00Z"},
+
+    {"event": "US Non-Farm Payrolls (NFP)", "category": "NFP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2027-01-08T13:30:00Z"},
+    {"event": "US CPI (YoY/MoM)", "category": "CPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2027-01-13T13:30:00Z"},
+    {"event": "US PPI", "category": "PPI", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2027-01-14T13:30:00Z"},
+    {"event": "US Retail Sales", "category": "Retail Sales", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2027-01-15T13:30:00Z"},
+    {"event": "FOMC Rate Decision", "category": "FOMC", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2027-01-27T19:00:00Z"},
+    {"event": "US GDP Advance", "category": "GDP", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2027-01-28T13:30:00Z"},
+    {"event": "US Core PCE Price Index", "category": "Core PCE", "impact": "HIGH", "currency": "USD", "timestamp_utc": "2027-01-29T13:30:00Z"}
+  ]
+}
